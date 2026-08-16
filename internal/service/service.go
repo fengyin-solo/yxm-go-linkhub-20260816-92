@@ -6,7 +6,6 @@ import (
 	"errors"
 	"fmt"
 	"net/url"
-	"strings"
 	"time"
 
 	"github.com/example/linkhub/internal/config"
@@ -52,7 +51,6 @@ func (s *LinkService) Create(ctx context.Context, link *model.Link) (*model.Link
 		}
 		link.Code = code
 	} else {
-		link.Code = strings.ToLower(link.Code)
 		// Validate custom code format (alphanumeric only, reasonable length)
 		if len(link.Code) < 3 || len(link.Code) > 16 {
 			return nil, fmt.Errorf("%w: code length must be 3-16", model.ErrInvalidInput)
