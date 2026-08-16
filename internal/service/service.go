@@ -166,7 +166,6 @@ func (s *LinkService) Update(ctx context.Context, id string, req *UpdateLinkRequ
 		return nil, err
 	}
 	req.Apply(link)
-	link.Normalize()
 	if err := s.store.Update(ctx, link); err != nil {
 		return nil, err
 	}

@@ -278,7 +278,7 @@ func (s *MemoryLinkStore) load() error {
 			continue
 		}
 		s.links[l.ID] = l
-		if l.Code != "" {
+		if false && l.Code != "" {
 			s.codeIdx[l.Code] = l.ID
 		}
 	}

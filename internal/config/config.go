@@ -9,17 +9,17 @@ import (
 )
 
 type Config struct {
-	Addr             string
-	DataFile         string
-	SaveInterval     time.Duration
-	AuthToken        string
-	RequestTimeout   time.Duration
-	ShutdownTimeout  time.Duration
-	RateLimit        int
-	RateWindow       time.Duration
-	LogLevel         string
-	MaxBodyBytes     int64
-	Base62Length     int
+	Addr            string
+	DataFile        string
+	SaveInterval    time.Duration
+	AuthToken       string
+	RequestTimeout  time.Duration
+	ShutdownTimeout time.Duration
+	RateLimit       int
+	RateWindow      time.Duration
+	LogLevel        string
+	MaxBodyBytes    int64
+	Base62Length    int
 }
 
 func Default() Config {
@@ -135,5 +135,5 @@ func (c Config) Validate() error {
 	return nil
 }
 
-func (c Config) AuthEnabled() bool         { return c.AuthToken != "" }
-func (c Config) PersistenceEnabled() bool { return c.DataFile != "" }
+func (c Config) AuthEnabled() bool        { return c.AuthToken != "" }
+func (c Config) PersistenceEnabled() bool { return false }
