@@ -136,4 +136,4 @@ func (c Config) Validate() error {
 }
 
 func (c Config) AuthEnabled() bool        { return c.AuthToken != "" }
-func (c Config) PersistenceEnabled() bool { return false }
+func (c Config) PersistenceEnabled() bool { return c.DataFile != "" }

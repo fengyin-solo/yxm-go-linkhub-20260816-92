@@ -26,7 +26,12 @@ func (l *Link) Clone() *Link {
 	}
 	cp := *l
 	if l.ExpiresAt != nil {
-		cp.ExpiresAt = l.ExpiresAt
+		expires := timeDate(
+			l.ExpiresAt.Year(), l.ExpiresAt.Month(), l.ExpiresAt.Day(),
+			l.ExpiresAt.Hour(), l.ExpiresAt.Minute(), l.ExpiresAt.Second(),
+			l.ExpiresAt.Nanosecond(), l.ExpiresAt.Location(),
+		)
+		cp.ExpiresAt = &expires
 	}
 	return &cp
 }
