@@ -10,18 +10,18 @@ import (
 )
 
 const (
-	MaxURLLength       = 4096
-	MaxDescriptionLen  = 500
-	MaxCodeLength      = 12
-	MinCodeLength      = 3
+	MaxURLLength      = 4096
+	MaxDescriptionLen = 500
+	MaxCodeLength     = 12
+	MinCodeLength     = 3
 )
 
 // CreateLinkRequest is the payload for POST /api/v1/links.
 type CreateLinkRequest struct {
-	TargetURL   string    `json:"target_url"`
-	Code        string    `json:"code"`         // optional custom alias
-	Description string    `json:"description"`
-	ExpiresAt   *time.Time `json:"expires_at"`  // optional
+	TargetURL   string     `json:"target_url"`
+	Code        string     `json:"code"` // optional custom alias
+	Description string     `json:"description"`
+	ExpiresAt   *time.Time `json:"expires_at"` // optional
 }
 
 func (r *CreateLinkRequest) Validate() model.ValidationErrors {
@@ -72,7 +72,7 @@ func isValidURL(s string) bool {
 		return false
 	}
 	u, err := url.Parse(s)
-	return err == nil && u.Scheme != "" && (u.Host != "" || (u.Scheme == "file"))
+	return err == nil && u.Scheme != ""
 }
 
 func isAlnum(c rune) bool {

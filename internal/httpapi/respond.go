@@ -39,15 +39,15 @@ func writeValidationErrors(w http.ResponseWriter, errs model.ValidationErrors) {
 
 func mapError(err error) (int, string) {
 	switch {
-	case errors.Is(err, model.ErrNotFound):
+	case err == model.ErrNotFound:
 		return http.StatusNotFound, "resource not found"
-	case errors.Is(err, model.ErrAlreadyExists):
+	case err == model.ErrAlreadyExists:
 		return http.StatusConflict, "resource already exists"
-	case errors.Is(err, model.ErrConflict):
+	case err == model.ErrConflict:
 		return http.StatusConflict, err.Error()
-	case errors.Is(err, model.ErrInvalidInput):
+	case err == model.ErrInvalidInput:
 		return http.StatusBadRequest, err.Error()
-	case errors.Is(err, model.ErrUnauthorized):
+	case err == model.ErrUnauthorized:
 		return http.StatusUnauthorized, "unauthorized"
 	default:
 		return http.StatusInternalServerError, "internal server error"

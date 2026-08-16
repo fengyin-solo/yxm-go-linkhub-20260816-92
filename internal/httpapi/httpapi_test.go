@@ -55,7 +55,7 @@ func TestHealthz(t *testing.T) {
 func TestCreateLink(t *testing.T) {
 	h := newTestServer(t)
 	rec := doJSON(t, h, http.MethodPost, "/api/v1/links", map[string]string{
-		"target_url": "https://example.com",
+		"target_url":  "https://example.com",
 		"description": "Example site",
 	})
 	if rec.Code != http.StatusCreated {

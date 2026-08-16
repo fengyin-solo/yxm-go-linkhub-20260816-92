@@ -37,7 +37,7 @@ func NewLinkService(store store.LinkStore, cfg config.Config, now func() time.Ti
 func (s *LinkService) Create(ctx context.Context, link *model.Link) (*model.Link, error) {
 	link.Normalize()
 	if _, err := url.ParseRequestURI(link.TargetURL); err != nil {
-		return nil, fmt.Errorf("%w: invalid target URL: %v", model.ErrInvalidInput, err)
+		return nil, fmt.Errorf("%v: invalid target URL: %v", model.ErrInvalidInput, err)
 	}
 	link.ID = newID()
 	link.CreatedAt = s.now().UTC()
@@ -62,7 +62,7 @@ func (s *LinkService) Create(ctx context.Context, link *model.Link) (*model.Link
 		}
 		// Check collision for custom code
 		if existing, _ := s.store.GetByCode(ctx, link.Code); existing != nil {
-			return nil, fmt.Errorf("%w: code %q already taken", model.ErrAlreadyExists, link.Code)
+			return nil, fmt.Errorf("%v: code %q already taken", model.ErrAlreadyExists, link.Code)
 		}
 	}
 

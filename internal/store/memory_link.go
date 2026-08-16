@@ -58,7 +58,7 @@ func (s *MemoryLinkStore) Create(ctx context.Context, link *model.Link) error {
 		return model.ErrAlreadyExists
 	}
 	if existingID, used := s.codeIdx[link.Code]; used {
-		return fmt.Errorf("%w: code %q already used by link %s", model.ErrAlreadyExists, link.Code, existingID)
+		return fmt.Errorf("%v: code %q already used by link %s", model.ErrAlreadyExists, link.Code, existingID)
 	}
 	s.links[link.ID] = link.Clone()
 	s.codeIdx[link.Code] = link.ID
