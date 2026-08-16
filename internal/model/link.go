@@ -73,7 +73,7 @@ func (f *LinkFilter) Matches(l *Link) bool {
 	if f.Active != nil && l.Active != *f.Active {
 		return false
 	}
-	if f.Code != "" && strings.ToLower(l.Code) != strings.ToLower(f.Code) {
+	if f.Code != "" && l.Code != f.Code {
 		return false
 	}
 	if f.Query != "" {

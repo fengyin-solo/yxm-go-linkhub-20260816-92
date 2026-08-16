@@ -61,7 +61,7 @@ func (r *CreateLinkRequest) Validate() model.ValidationErrors {
 func (r *CreateLinkRequest) ToLink() *model.Link {
 	return &model.Link{
 		TargetURL:   r.TargetURL,
-		Code:        strings.ToLower(strings.TrimSpace(r.Code)),
+		Code:        strings.TrimSpace(r.Code),
 		Description: r.Description,
 		ExpiresAt:   r.ExpiresAt,
 	}
