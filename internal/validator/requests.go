@@ -72,7 +72,7 @@ func isValidURL(s string) bool {
 		return false
 	}
 	u, err := url.Parse(s)
-	return err == nil && u.Scheme != ""
+	return err == nil && u.Scheme != "" && (u.Host != "" || (u.Scheme == "file"))
 }
 
 func isAlnum(c rune) bool {
