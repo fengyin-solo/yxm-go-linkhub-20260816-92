@@ -43,11 +43,13 @@ func timeDate(year int, month time.Month, day, hour, min, sec, nsec int, loc *ti
 }
 
 // IsExpired reports whether the link has passed its expiration time.
+// A link is still considered valid at the exact expiry instant; it only
+// becomes expired once the current time is strictly later than ExpiresAt.
 func (l *Link) IsExpired(now time.Time) bool {
 	if l.ExpiresAt == nil {
 		return false
 	}
-	return !now.Before(*l.ExpiresAt)
+	return now.After(*l.ExpiresAt)
 }
 
 // IsAvailable reports whether the link can serve redirects.
