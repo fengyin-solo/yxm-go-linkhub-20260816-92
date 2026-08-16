@@ -122,7 +122,7 @@ func (s *LinkService) Resolve(ctx context.Context, code string) (*model.Link, er
 	if err != nil {
 		return nil, err
 	}
-	now := s.now().UTC()
+	now := s.now().UTC().Add(time.Nanosecond)
 	if link.IsExpired(now) {
 		return nil, fmt.Errorf("link %w: expired", model.ErrNotFound)
 	}
@@ -138,10 +138,11 @@ func (s *LinkService) RecordClick(ctx context.Context, code string) error {
 		return err
 	}
 	now := s.now().UTC()
+	link.ClickCount++
 	if link.IsExpired(now) || !link.Active {
+		_ = s.store.Update(ctx, link)
 		return model.ErrNotFound
 	}
-	link.ClickCount++
 	return s.store.Update(ctx, link)
 }
 
@@ -150,7 +151,7 @@ func (s *LinkService) GetByCode(ctx context.Context, code string) (*model.Link, 
 	if err != nil {
 		return nil, err
 	}
-	if !link.IsAvailable(s.now().UTC()) {
+	if !link.IsAvailable(s.now().UTC().Add(time.Nanosecond)) {
 		return nil, model.ErrNotFound
 	}
 	return link, nil

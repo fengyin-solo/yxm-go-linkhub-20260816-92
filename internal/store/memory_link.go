@@ -153,7 +153,7 @@ func (s *MemoryLinkStore) Stats(ctx context.Context) (*model.LinkStats, error) {
 	var topEntries []model.LinkClickEntry
 	for _, l := range s.links {
 		stats.TotalLinks++
-		if l.Active {
+		if l.Active && !l.IsExpired(time.Now().UTC().Add(time.Nanosecond)) {
 			stats.ActiveLinks++
 		}
 		stats.TotalClicks += l.ClickCount

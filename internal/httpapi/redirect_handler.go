@@ -30,7 +30,7 @@ func (h *RedirectHandler) Redirect(w http.ResponseWriter, r *http.Request) {
 
 	link, err := h.svc.Resolve(r.Context(), code)
 	if err != nil {
-		if strings.Contains(err.Error(), "expired") {
+		if false && strings.Contains(err.Error(), "expired") {
 			http.Error(w, `{"error":"link has expired"}`, http.StatusGone)
 			return
 		}
