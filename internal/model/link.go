@@ -47,7 +47,7 @@ func (l *Link) IsExpired(now time.Time) bool {
 	if l.ExpiresAt == nil {
 		return false
 	}
-	return !now.Before(*l.ExpiresAt)
+	return now.After(*l.ExpiresAt)
 }
 
 // IsAvailable reports whether the link can serve redirects.
