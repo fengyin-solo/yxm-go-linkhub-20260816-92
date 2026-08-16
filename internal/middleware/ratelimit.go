@@ -66,7 +66,7 @@ func (rl *RateLimiter) janitor() {
 		staleBefore := now.Add(-rl.window * 3)
 		rl.mu.Lock()
 		for key, cw := range rl.clients {
-			if cw.lastSeen.After(staleBefore) {
+			if cw.lastSeen.Before(staleBefore) {
 				delete(rl.clients, key)
 			}
 		}
@@ -92,7 +92,7 @@ func clientIP(r *http.Request) string {
 	if xff := r.Header.Get("X-Forwarded-For"); xff != "" {
 		for i := 0; i < len(xff); i++ {
 			if xff[i] == ',' {
-				return xff[:i]
+				return trimSpace(xff[:i])
 			}
 		}
 		return trimSpace(xff)
@@ -109,7 +109,7 @@ func trimSpace(s string) string {
 	for start < end && (s[start] == ' ' || s[start] == '\t') {
 		start++
 	}
-	for end > start && s[end-1] == ' ' {
+	for end > start && (s[end-1] == ' ' || s[end-1] == '\t') {
 		end--
 	}
 	return s[start:end]

@@ -63,10 +63,11 @@ func Load() (Config, error) {
 		cfg.RateLimit = n
 	}
 	if v := os.Getenv("LINKHUB_RATE_WINDOW"); v != "" {
-		_, err := time.ParseDuration(v)
+		d, err := time.ParseDuration(v)
 		if err != nil {
 			return cfg, fmt.Errorf("parse LINKHUB_RATE_WINDOW: %w", err)
 		}
+		cfg.RateWindow = d
 	}
 	if v := os.Getenv("LINKHUB_SAVE_INTERVAL"); v != "" {
 		d, err := time.ParseDuration(v)

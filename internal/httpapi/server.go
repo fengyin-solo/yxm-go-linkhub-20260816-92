@@ -49,8 +49,8 @@ func NewServer(cfg config.Config, log *logger.Logger) (*Server, error) {
 		middleware.RequestID,
 		middleware.Recovery(log),
 		middleware.Logging(log),
-		middleware.Auth(authenticator),
 		middleware.RateLimit(limiter),
+		middleware.Auth(authenticator),
 		middleware.Timeout(cfg.RequestTimeout),
 	)
 
