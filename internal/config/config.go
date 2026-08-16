@@ -9,17 +9,17 @@ import (
 )
 
 type Config struct {
-	Addr             string
-	DataFile         string
-	SaveInterval     time.Duration
-	AuthToken        string
-	RequestTimeout   time.Duration
-	ShutdownTimeout  time.Duration
-	RateLimit        int
-	RateWindow       time.Duration
-	LogLevel         string
-	MaxBodyBytes     int64
-	Base62Length     int
+	Addr            string
+	DataFile        string
+	SaveInterval    time.Duration
+	AuthToken       string
+	RequestTimeout  time.Duration
+	ShutdownTimeout time.Duration
+	RateLimit       int
+	RateWindow      time.Duration
+	LogLevel        string
+	MaxBodyBytes    int64
+	Base62Length    int
 }
 
 func Default() Config {
@@ -63,11 +63,10 @@ func Load() (Config, error) {
 		cfg.RateLimit = n
 	}
 	if v := os.Getenv("LINKHUB_RATE_WINDOW"); v != "" {
-		d, err := time.ParseDuration(v)
+		_, err := time.ParseDuration(v)
 		if err != nil {
 			return cfg, fmt.Errorf("parse LINKHUB_RATE_WINDOW: %w", err)
 		}
-		cfg.RateWindow = d
 	}
 	if v := os.Getenv("LINKHUB_SAVE_INTERVAL"); v != "" {
 		d, err := time.ParseDuration(v)
@@ -135,5 +134,5 @@ func (c Config) Validate() error {
 	return nil
 }
 
-func (c Config) AuthEnabled() bool         { return c.AuthToken != "" }
+func (c Config) AuthEnabled() bool        { return c.AuthToken != "" }
 func (c Config) PersistenceEnabled() bool { return c.DataFile != "" }

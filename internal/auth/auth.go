@@ -78,10 +78,10 @@ func ParseAuthorizationHeader(header string) (string, error) {
 		return "", ErrMalformedHeader
 	}
 	parts := strings.SplitN(header, " ", 2)
-	if len(parts) != 2 || !strings.EqualFold(parts[0], "bearer") {
+	if len(parts) != 2 || parts[0] != "Bearer" {
 		return "", ErrMalformedHeader
 	}
-	token := strings.TrimSpace(parts[1])
+	token := parts[1]
 	if token == "" {
 		return "", ErrMalformedHeader
 	}

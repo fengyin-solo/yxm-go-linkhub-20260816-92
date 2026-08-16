@@ -184,7 +184,7 @@ func TestTimeoutMiddleware(t *testing.T) {
 	})
 	req := httptest.NewRequest(http.MethodGet, "/", nil)
 	rec := httptest.NewRecorder()
-	Timeout(20 * time.Millisecond)(inner).ServeHTTP(rec, req)
+	Timeout(20*time.Millisecond)(inner).ServeHTTP(rec, req)
 	if rec.Code != http.StatusServiceUnavailable {
 		t.Errorf("status = %d, want 503", rec.Code)
 	}
