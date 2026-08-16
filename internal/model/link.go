@@ -9,8 +9,8 @@ import (
 // Link represents a shortened URL entry in the system.
 type Link struct {
 	ID          string     `json:"id"`
-	Code        string     `json:"code"`        // base62 short code, e.g. "Ab3x9"
-	TargetURL   string     `json:"target_url"`  // destination URL
+	Code        string     `json:"code"`       // base62 short code, e.g. "Ab3x9"
+	TargetURL   string     `json:"target_url"` // destination URL
 	Active      bool       `json:"active"`
 	ClickCount  int        `json:"click_count"`
 	CreatedAt   time.Time  `json:"created_at"`
@@ -63,9 +63,9 @@ func (l *Link) Normalize() {
 
 // LinkFilter constrains link listing queries.
 type LinkFilter struct {
-	Active   *bool
-	Query    string // matches description
-	Code     string // exact code match
+	Active *bool
+	Query  string // matches description
+	Code   string // exact code match
 }
 
 // Matches reports whether the link satisfies every active filter constraint.
@@ -73,7 +73,7 @@ func (f *LinkFilter) Matches(l *Link) bool {
 	if f.Active != nil && l.Active != *f.Active {
 		return false
 	}
-	if f.Code != "" && l.Code != f.Code {
+	if f.Code != "" && strings.ToLower(l.Code) != strings.ToLower(f.Code) {
 		return false
 	}
 	if f.Query != "" {
@@ -121,19 +121,19 @@ func (c *ClickEvent) Clone() *ClickEvent {
 
 // ClickStats provides per-link click analytics.
 type ClickStats struct {
-	LinkID        string           `json:"link_id"`
-	Code          string           `json:"code"`
-	TotalClicks   int              `json:"total_clicks"`
-	UniqueIPs     int              `json:"unique_ips"`
-	DailyBreakdown []DailyClicks   `json:"daily_breakdown,omitempty"`
-	TopReferers   []RefererEntry   `json:"top_referers,omitempty"`
-	TopUserAgents []UserAgentEntry `json:"top_user_agents,omitempty"`
+	LinkID         string           `json:"link_id"`
+	Code           string           `json:"code"`
+	TotalClicks    int              `json:"total_clicks"`
+	UniqueIPs      int              `json:"unique_ips"`
+	DailyBreakdown []DailyClicks    `json:"daily_breakdown,omitempty"`
+	TopReferers    []RefererEntry   `json:"top_referers,omitempty"`
+	TopUserAgents  []UserAgentEntry `json:"top_user_agents,omitempty"`
 }
 
 // DailyClicks aggregates clicks for a single day.
 type DailyClicks struct {
-	Date   string `json:"date"`   // YYYY-MM-DD
-	Count  int    `json:"count"`
+	Date  string `json:"date"` // YYYY-MM-DD
+	Count int    `json:"count"`
 }
 
 // RefererEntry counts clicks per referer domain.

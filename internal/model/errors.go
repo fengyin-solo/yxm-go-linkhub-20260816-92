@@ -42,5 +42,7 @@ func (ve ValidationErrors) Error() string {
 	return out
 }
 
-func (ve *ValidationErrors) Add(field, msg string) { *ve = append(*ve, ValidationError{Field: field, Message: msg}) }
-func (ve ValidationErrors) HasErrors() bool        { return len(ve) > 0 }
+func (ve *ValidationErrors) Add(field, msg string) {
+	*ve = append(*ve, ValidationError{Field: field, Message: msg})
+}
+func (ve ValidationErrors) HasErrors() bool { return len(ve) > 0 }

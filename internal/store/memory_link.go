@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
+	"strings"
 	"sync"
 	"time"
 
@@ -77,6 +78,7 @@ func (s *MemoryLinkStore) GetByID(ctx context.Context, id string) (*model.Link, 
 }
 
 func (s *MemoryLinkStore) GetByCode(ctx context.Context, code string) (*model.Link, error) {
+	code = strings.ToLower(code)
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 	id, ok := s.codeIdx[code]

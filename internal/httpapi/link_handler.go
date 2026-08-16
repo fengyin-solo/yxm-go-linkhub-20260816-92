@@ -112,5 +112,5 @@ func pathSegment(path string, index int) string {
 	if index-1 < 0 || index-1 >= len(parts) {
 		return ""
 	}
-	return parts[index-1]
+	return strings.ToLower(parts[index-1])
 }

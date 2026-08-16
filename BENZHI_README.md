@@ -1,4 +1,4 @@
-# yxm-go-linkhub-20260816-92
+# linkhub__001
 
 ## 标准命令
 

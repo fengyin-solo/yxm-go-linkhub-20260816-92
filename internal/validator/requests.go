@@ -10,18 +10,18 @@ import (
 )
 
 const (
-	MaxURLLength       = 4096
-	MaxDescriptionLen  = 500
-	MaxCodeLength      = 12
-	MinCodeLength      = 3
+	MaxURLLength      = 4096
+	MaxDescriptionLen = 500
+	MaxCodeLength     = 12
+	MinCodeLength     = 3
 )
 
 // CreateLinkRequest is the payload for POST /api/v1/links.
 type CreateLinkRequest struct {
-	TargetURL   string    `json:"target_url"`
-	Code        string    `json:"code"`         // optional custom alias
-	Description string    `json:"description"`
-	ExpiresAt   *time.Time `json:"expires_at"`  // optional
+	TargetURL   string     `json:"target_url"`
+	Code        string     `json:"code"` // optional custom alias
+	Description string     `json:"description"`
+	ExpiresAt   *time.Time `json:"expires_at"` // optional
 }
 
 func (r *CreateLinkRequest) Validate() model.ValidationErrors {
@@ -61,7 +61,7 @@ func (r *CreateLinkRequest) Validate() model.ValidationErrors {
 func (r *CreateLinkRequest) ToLink() *model.Link {
 	return &model.Link{
 		TargetURL:   r.TargetURL,
-		Code:        strings.TrimSpace(r.Code),
+		Code:        strings.ToLower(strings.TrimSpace(r.Code)),
 		Description: r.Description,
 		ExpiresAt:   r.ExpiresAt,
 	}
